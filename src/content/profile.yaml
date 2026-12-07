@@ -1,0 +1,12 @@
+# Pranay's public details. Only `name` is required.
+# Fill in the rest with real values; omit anything unknown rather than guessing.
+pranay:
+  name: Pranay Macherla
+  interests:
+    - 3× Tech Intern
+    - Pickleball
+  stats:
+    height: 6′1″
+  # No agency: leave `agency` out.
+  email: pranaymacherla@gmail.com
+  instagram: ykpran

@@ -1,0 +1,164 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import StatsList from '../components/StatsList.astro';
+import ContactLine from '../components/ContactLine.astro';
+
+const profile = await getEntry('profile', 'pranay');
+if (!profile) throw new Error('Missing `pranay` entry in src/content/profile.yaml');
+const compcard = await getEntry('compcard', 'main');
+if (!compcard) throw new Error('Missing `main` entry in src/content/compcard.yaml');
+
+const { name, interests, stats, agency, email, instagram } = profile.data;
+const { headshot, feature, rows } = compcard.data;
+const [firstName, ...rest] = name.split(' ');
+const lastName = rest.join(' ');
+
+// Rendered widths: full width on phones; on desktop, a share of --max-width (76rem).
+const HALF = '(min-width: 40rem) min(50vw, 37rem), 100vw';
+const rowSizes = (cols: number) =>
+  `(min-width: 40rem) min(${Math.round(100 / cols)}vw, ${Math.round(74 / cols)}rem), 100vw`;
+---
+
+<BaseLayout title={`${name}: Model`} description={`${name}: model comp card`}>
+  <div class="sheet">
+    <section class="top">
+      <h1 class="name">
+        <span>{firstName}</span>
+        {lastName && <span>{lastName}</span>}
+      </h1>
+
+      {
+        interests.length > 0 && (
+          <ul class="tagline" aria-label="About">
+            {interests.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )
+      }
+
+      <figure class="card">
+        <Photo {...headshot} sizes={HALF} ratio="5 / 6" priority />
+        <StatsList stats={stats} />
+      </figure>
+
+      <figure class="feature">
+        <Photo {...feature} sizes={HALF} fill />
+      </figure>
+    </section>
+
+    {
+      rows.map((row) => (
+        <ul class="row" style={`--cols: ${row.length}`}>
+          {row.map((photo) => (
+            <li>
+              <Photo {...photo} sizes={rowSizes(row.length)} ratio="2 / 3" />
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+
+    <ContactLine agency={agency} email={email} instagram={instagram} />
+  </div>
+</BaseLayout>
+
+<style>
+  .sheet {
+    display: grid;
+    gap: var(--gap);
+  }
+
+  /* ── Top: name, tagline, headshot card | tall feature photo ── */
+  .top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'name tall'
+      'tag  tall'
+      'card tall';
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--gap);
+  }
+
+  .name {
+    grid-area: name;
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: var(--text-name);
+    line-height: var(--leading-name);
+    letter-spacing: var(--tracking-name);
+    text-transform: uppercase;
+  }
+
+  .name span {
+    display: block;
+  }
+
+  .tagline {
+    grid-area: tag;
+    display: flex;
+    flex-wrap: wrap;
+    padding: var(--space-3) 0 var(--space-4);
+    font-size: var(--text-tagline);
+    font-weight: var(--weight-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .tagline li:not(:last-child)::after {
+    content: '·';
+    padding-inline: 0.6em;
+    color: var(--color-text-muted);
+  }
+
+  .card {
+    grid-area: card;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--card-padding);
+    background: var(--color-surface);
+  }
+
+  .feature {
+    grid-area: tall;
+    min-height: 0;
+  }
+
+  /* ── Rows of photos ── */
+  .row {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: var(--gap);
+  }
+
+  /* ── Phone: stack everything so each photo is full width ── */
+  @media (max-width: 40rem) {
+    .top {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'name'
+        'tag'
+        'card'
+        'tall';
+      grid-template-rows: auto;
+      row-gap: var(--gap);
+    }
+
+    .name {
+      font-size: var(--text-name-phone);
+    }
+
+    .tagline {
+      padding: 0;
+    }
+
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

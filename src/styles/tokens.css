@@ -1,0 +1,61 @@
+/* Design tokens: the only place raw visual values live. See .claude/rules/design-tokens.md. */
+:root {
+  /* Color: neutrals only */
+  --color-bg: #f2f1ed;
+  --color-surface: #ffffff;
+  --color-text: #111111;
+  --color-text-muted: #6b6b6b;
+  --color-border: #1a1a1a;
+  --color-photo-placeholder: #e6e5e1;
+  --frame: 1px solid var(--color-border);
+  --focus-ring: 2px solid var(--color-text);
+
+  /* Type: one heavy grotesk for the name, a plain grotesk for everything else.
+     TODO: self-host a heavy grotesk (woff2) and put it first in --font-display so the
+     name renders the same on every platform. Until then these are system fonts. */
+  --font-display: "Helvetica Neue", "Arial Black", Helvetica, Arial, sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --weight-display: 900;
+  --weight-label: 500;
+  --text-label: clamp(0.72rem, 1.1vw, 0.8rem);
+  --text-tagline: clamp(0.72rem, 1.25vw, 0.9rem);
+  --text-base: 1rem;
+  --text-xl: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --text-name: clamp(2.6rem, 7.4vw, 6.25rem);
+  --text-name-phone: clamp(2.5rem, 14.5vw, 4.5rem);
+  --tracking-label: 0.05em;
+  --tracking-name: -0.035em;
+  --leading-name: 0.86;
+  --leading-body: 1.5;
+
+  /* Space: 4px base scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --gap: clamp(var(--space-2), 1.6vw, 1.25rem);
+  --gutter: clamp(var(--space-3), 3vw, 2.5rem);
+  --card-padding: clamp(var(--space-2), 1.2vw, var(--space-4));
+  --max-width: 76rem;
+
+  /* Shape & motion */
+  --radius: 0;
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Breakpoints (reference only; custom properties can't be used in media queries):
+     phone < 40rem (everything stacks) · desktop ≥ 40rem (comp-card grid) */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

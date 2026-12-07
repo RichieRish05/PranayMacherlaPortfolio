@@ -1,0 +1,25 @@
+# Comp-card photo layout. Paths are relative to this file.
+# headshot-DSC01830.jpg is a crop of DSC01830-84.jpg.
+# DSC02063-22.jpg is intentionally unused (near-duplicate of DSC02059-18.jpg).
+main:
+  headshot:
+    src: ../assets/photos/headshot-DSC01830.jpg
+    alt: Close-up portrait in a black tank top
+  feature:
+    src: ../assets/photos/DSC02592-41.jpg
+    alt: Full-length, black tee and light-wash jeans
+  rows:
+    - - src: ../assets/photos/DSC00542-73.jpg
+        alt: Front-facing in a black tank top, hands at waistband
+      - src: ../assets/photos/DSC00533-64.jpg
+        alt: Three-quarter profile, hand at the back of the neck
+      - src: ../assets/photos/DSC03390-114.jpg
+        alt: Arms folded, looking off to the side
+    - - src: ../assets/photos/DSC00535-66.jpg
+        alt: Front-facing, hand in pocket
+      - src: ../assets/photos/DSC00011-52.jpg
+        alt: Side profile in a black tee
+      - src: ../assets/photos/DSC02616-105.jpg
+        alt: Leaning, profile in a black tank top
+      - src: ../assets/photos/DSC02059-18.jpg
+        alt: Three-quarter view in a black tee

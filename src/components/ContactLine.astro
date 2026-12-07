@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Profile = CollectionEntry<'profile'>['data'];
+
+interface Props {
+  agency: Profile['agency'];
+  email: Profile['email'];
+  instagram: Profile['instagram'];
+}
+
+const { agency, email, instagram } = Astro.props;
+---
+
+{
+  (agency || email || instagram) && (
+    <footer>
+      <ul>
+        {agency && (
+          <li>
+            Agency {agency.url ? <a href={agency.url}>{agency.name}</a> : agency.name}
+          </li>
+        )}
+        {email && (
+          <li>
+            <a href={`mailto:${email}`}>{email}</a>
+          </li>
+        )}
+        {instagram && (
+          <li>
+            <a href={`https://instagram.com/${instagram}`}>@{instagram}</a>
+          </li>
+        )}
+      </ul>
+    </footer>
+  )
+}
+
+<style>
+  footer {
+    border-top: var(--frame);
+    padding-top: var(--space-3);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    font-size: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-text-muted);
+  }
+
+  a {
+    color: var(--color-text);
+    transition: opacity var(--duration-fast) var(--ease);
+  }
+
+  a:hover {
+    opacity: 0.6;
+  }
+</style>

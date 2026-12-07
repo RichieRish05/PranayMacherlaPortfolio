@@ -1,0 +1,59 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Stats = CollectionEntry<'profile'>['data']['stats'];
+type StatKey = keyof Stats;
+
+/** Stacked list of stats under the headshot. Only fields that have a value are shown. */
+interface Props {
+  stats: Stats;
+}
+
+const { stats } = Astro.props;
+
+const LABELS: Record<StatKey, string> = {
+  height: 'Height',
+  chest: 'Chest',
+  waist: 'Waist',
+  inseam: 'Inseam',
+  shoes: 'Shoes',
+  hair: 'Hair',
+  eyes: 'Eyes',
+};
+const rows = (Object.keys(LABELS) as StatKey[])
+  .filter((key) => stats[key])
+  .map((key) => ({ label: LABELS[key], value: stats[key] }));
+---
+
+{
+  rows.length > 0 && (
+    <dl>
+      {rows.map(({ label, value }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+<style>
+  dl {
+    padding: 0 var(--space-2) var(--space-2);
+    font-size: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    line-height: var(--leading-body);
+  }
+
+  div {
+    display: flex;
+    gap: 0.35em;
+    white-space: nowrap;
+  }
+
+  dt::after {
+    content: ':';
+  }
+</style>
