@@ -2,11 +2,10 @@
 # Fill in the rest with real values; omit anything unknown rather than guessing.
 pranay:
   name: Pranay Macherla
-  interests:
-    - 3× Tech Intern
-    - Pickleball
-  stats:
-    height: 6′1″
+  # One sentence per line on desktop; the two sentences are worded to be about the same width.
+  bio: Pranay is a 6′1″ model based out of Irvine, California. He’s interned at Tesla and Amazon and loves fashion.
+  # Height is in the bio, so it's left out of the stats under the headshot.
+  stats: {}
   # No agency: leave `agency` out.
   email: pranaymacherla@gmail.com
   instagram: ykpran
