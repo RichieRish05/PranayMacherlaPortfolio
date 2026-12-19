@@ -11,8 +11,8 @@ const profile = defineCollection({
   loader: file('src/content/profile.yaml'),
   schema: z.object({
     name: z.string(),
-    /** Short tagline items shown under the name, e.g. "3× Tech Intern". */
-    interests: z.array(z.string()).default([]),
+    /** One- or two-sentence bio shown under the name. */
+    bio: z.string().optional(),
     stats: z
       .object({
         height: z.string().optional(),
@@ -48,8 +48,18 @@ const compcard = defineCollection({
       headshot: photo,
       /** Tall photo beside the card. */
       feature: photo,
-      /** Rows below the top section; each row's length sets its column count on desktop. */
-      rows: z.array(z.array(photo).min(1).max(5)).default([]),
+      /**
+       * Titled galleries below the top section (e.g. Digitals, Sample Projects).
+       * Each row's length sets its column count on desktop.
+       */
+      sections: z
+        .array(
+          z.object({
+            title: z.string(),
+            rows: z.array(z.array(photo).min(1).max(5)).default([]),
+          }),
+        )
+        .default([]),
     });
   },
 });

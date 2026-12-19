@@ -1,0 +1,214 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+import StatsList from './StatsList.astro';
+import ContactLine from './ContactLine.astro';
+
+/**
+ * The whole comp-card sheet: "Model Portfolio" label, name, bio, headshot card,
+ * tall feature photo, titled galleries and contact line.
+ */
+interface Props {
+  profile: CollectionEntry<'profile'>['data'];
+  compcard: CollectionEntry<'compcard'>['data'];
+}
+
+const { profile, compcard } = Astro.props;
+const { name, bio, stats, agency, email, instagram } = profile;
+const { headshot, feature, sections } = compcard;
+const [firstName, ...rest] = name.split(' ');
+const lastName = rest.join(' ');
+const visibleSections = sections.filter((section) => section.rows.length > 0);
+// One line per sentence on desktop.
+const bioLines = bio ? bio.split(/(?<=[.!?])\s+/) : [];
+
+// Rendered widths: full width on phones; on desktop, a share of --max-width (76rem).
+const HALF = '(min-width: 40rem) min(50vw, 37rem), 100vw';
+const rowSizes = (cols: number) =>
+  `(min-width: 40rem) min(${Math.round(100 / cols)}vw, ${Math.round(74 / cols)}rem), 100vw`;
+---
+
+<div class="sheet">
+  <section class="top">
+    <h1 class="name">
+      <span class="kicker">Model Portfolio</span>
+      <span>{firstName}</span>
+      {lastName && <span>{lastName}</span>}
+    </h1>
+
+    {
+      bioLines.length > 0 && (
+        <p class="bio">
+          {bioLines.map((line) => (
+            <span>{line} </span>
+          ))}
+        </p>
+      )
+    }
+
+    <figure class="card">
+      <Photo {...headshot} sizes={HALF} ratio="5 / 6" priority />
+      <StatsList stats={stats} />
+    </figure>
+
+    <figure class="feature">
+      <Photo {...feature} sizes={HALF} fill />
+    </figure>
+  </section>
+
+  {
+    visibleSections.map((section, i) => (
+      <section class="gallery" aria-labelledby={`gallery-${i}`}>
+        <h2 class="gallery-title" id={`gallery-${i}`}>
+          {section.title}
+        </h2>
+        {section.rows.map((row) => (
+          <ul class="row" style={`--cols: ${row.length}`}>
+            {row.map((photo) => (
+              <li>
+                <Photo {...photo} sizes={rowSizes(row.length)} ratio="2 / 3" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </section>
+    ))
+  }
+
+  <ContactLine agency={agency} email={email} instagram={instagram} />
+</div>
+
+<style>
+  .sheet {
+    display: grid;
+    gap: var(--gap);
+  }
+
+  /* ── Top: label + name, bio, headshot card | tall feature photo ── */
+  .top {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'name tall'
+      'bio  tall'
+      'card tall';
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--gap);
+  }
+
+  .name {
+    grid-area: name;
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: var(--text-name);
+    line-height: var(--leading-name);
+    letter-spacing: var(--tracking-name);
+    text-transform: uppercase;
+  }
+
+  .name span {
+    display: block;
+  }
+
+  /* Optical alignment: the label, each name line and the bio start on the same edge. */
+  .name span,
+  .bio {
+    margin-inline-start: var(--optical-inset);
+  }
+
+  .kicker {
+    margin-bottom: var(--space-3);
+    font-family: var(--font-body);
+    font-size: var(--text-tagline);
+    font-weight: var(--weight-label);
+    line-height: var(--leading-body);
+    letter-spacing: var(--tracking-label);
+  }
+
+  /* Bio as a statement under the name: one sentence per line, sized to the column. */
+  .bio {
+    grid-area: bio;
+    padding: var(--space-4) 0 var(--space-6);
+    font-size: var(--text-lede-fit);
+    line-height: var(--leading-lede);
+    letter-spacing: var(--tracking-name);
+  }
+
+  /* Justified so both lines end at the same edge. */
+  .bio span {
+    display: block;
+    text-align: justify;
+    text-align-last: justify;
+  }
+
+  .card {
+    grid-area: card;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--card-padding);
+    background: var(--color-surface);
+  }
+
+  .feature {
+    grid-area: tall;
+    min-height: 0;
+  }
+
+  /* ── Titled galleries of photo rows ── */
+  .gallery {
+    display: grid;
+    gap: var(--gap);
+    padding-top: var(--space-8);
+  }
+
+  .gallery-title {
+    padding-bottom: var(--space-2);
+    border-bottom: var(--frame);
+    font-size: var(--text-tagline);
+    font-weight: var(--weight-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  /* ── Rows of photos ── */
+  .row {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: var(--gap);
+  }
+
+  /* ── Phone: stack everything so each photo is full width ── */
+  @media (max-width: 40rem) {
+    .top {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'name'
+        'bio'
+        'card'
+        'tall';
+      grid-template-rows: auto;
+      row-gap: var(--gap);
+    }
+
+    .name {
+      font-size: var(--text-name-phone);
+    }
+
+    /* Full width here, so let the bio wrap naturally at the regular lede size. */
+    .bio {
+      padding: 0;
+      font-size: var(--text-lede);
+    }
+
+    .bio span {
+      display: inline;
+    }
+
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

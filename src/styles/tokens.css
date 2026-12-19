@@ -23,6 +23,14 @@
   --text-xl: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
   --text-name: clamp(2.6rem, 7.4vw, 6.25rem);
   --text-name-phone: clamp(2.5rem, 14.5vw, 4.5rem);
+  /* Bio set as a statement under the name. On desktop it's sized to the top section
+     (cqi), so each sentence fits on one line of the half-width column. */
+  --text-lede: clamp(1.25rem, 0.9rem + 1.3vw, 1.9rem);
+  --text-lede-fit: 2.18cqi;
+  --leading-lede: 1.2;
+  /* Glyph side bearing of the grotesk (about 0.07em): pull text left by this so the ink of
+     every size starts on the same edge. In em, so it scales with each element's size. */
+  --optical-inset: -0.072em;
   --tracking-label: 0.05em;
   --tracking-name: -0.035em;
   --leading-name: 0.86;

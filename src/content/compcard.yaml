@@ -1,25 +1,47 @@
 # Comp-card photo layout. Paths are relative to this file.
-# headshot-DSC01830.jpg is a crop of DSC01830-84.jpg.
-# DSC02063-22.jpg is intentionally unused (near-duplicate of DSC02059-18.jpg).
+# digitals/headshot-black-tank.jpg is a crop of digitals/black-tank-arm-behind-back.jpg.
+# digitals/black-tee-three-quarter-alt.jpg is intentionally unused (near-duplicate of black-tee-three-quarter.jpg).
 main:
   headshot:
-    src: ../assets/photos/headshot-DSC01830.jpg
+    src: ../assets/photos/digitals/headshot-black-tank.jpg
     alt: Close-up portrait in a black tank top
   feature:
-    src: ../assets/photos/DSC02592-41.jpg
+    src: ../assets/photos/digitals/full-length-black-tee-light-jeans.jpg
     alt: Full-length, black tee and light-wash jeans
-  rows:
-    - - src: ../assets/photos/DSC00542-73.jpg
-        alt: Front-facing in a black tank top, hands at waistband
-      - src: ../assets/photos/DSC00533-64.jpg
-        alt: Three-quarter profile, hand at the back of the neck
-      - src: ../assets/photos/DSC03390-114.jpg
-        alt: Arms folded, looking off to the side
-    - - src: ../assets/photos/DSC00535-66.jpg
-        alt: Front-facing, hand in pocket
-      - src: ../assets/photos/DSC00011-52.jpg
-        alt: Side profile in a black tee
-      - src: ../assets/photos/DSC02616-105.jpg
-        alt: Leaning, profile in a black tank top
-      - src: ../assets/photos/DSC02059-18.jpg
-        alt: Three-quarter view in a black tee
+  sections:
+    - title: Digitals
+      rows:
+        - - src: ../assets/photos/digitals/black-tank-front-hands-at-waistband.jpg
+            alt: Front-facing in a black tank top, hands at waistband
+          - src: ../assets/photos/digitals/three-quarter-hand-behind-neck.jpg
+            alt: Three-quarter profile, hand at the back of the neck
+          - src: ../assets/photos/digitals/arms-folded-looking-away.jpg
+            alt: Arms folded, looking off to the side
+        - - src: ../assets/photos/digitals/front-facing-hand-in-pocket.jpg
+            alt: Front-facing, hand in pocket
+          - src: ../assets/photos/digitals/black-tee-side-profile.jpg
+            alt: Side profile in a black tee
+          - src: ../assets/photos/digitals/black-tank-leaning-profile.jpg
+            alt: Leaning, profile in a black tank top
+          - src: ../assets/photos/digitals/black-tee-three-quarter.jpg
+            alt: Three-quarter view in a black tee
+        - - src: ../assets/photos/digitals/full-length-black-tee-front.jpg
+            alt: Full-length, front-facing in a black tee and grey jeans
+          - src: ../assets/photos/digitals/black-tank-hands-behind-looking-away.jpg
+            alt: Black tank top, hands behind the back, looking to the side
+          - src: ../assets/photos/digitals/black-tank-chin-up-hands-behind.jpg
+            alt: Black tank top, chin raised, hands behind the back
+    - title: Sample Projects
+      rows:
+        - - src: ../assets/photos/projects/woven-hood-over-face.jpg
+            alt: Woven grey fabric hood pulled across the face, outdoors by a concrete wall
+          - src: ../assets/photos/projects/woven-hood-draped-outdoors.jpg
+            alt: Woven grey fabric hood and wrap over black clothes, standing in front of a concrete wall
+          - src: ../assets/photos/projects/woven-knit-sweater-outdoors.jpg
+            alt: Chunky woven grey sweater, outdoors among trees
+        - - src: ../assets/photos/projects/shadow-on-wall.jpg
+            alt: Standing in oversized black layers, a long shadow cast on the wall beside him
+          - src: ../assets/photos/projects/seated-in-storage-room.jpg
+            alt: Seated in a dim storage room in oversized black layers
+          - src: ../assets/photos/projects/off-shoulder-drape-closeup.jpg
+            alt: Close-up of an off-shoulder black drape over a tank top, in low light

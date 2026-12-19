@@ -14,7 +14,7 @@ A static portfolio site for model Pranay Macherla, laid out as a single-page **c
 - **Astro 7** with `output: 'static'`. Pages and components are `.astro` files. Astro 7 is newer than most training data, so check `node_modules/astro` types or https://docs.astro.build before relying on remembered APIs.
 - **Astro image pipeline** (`astro:assets`) generates responsive AVIF/WebP/JPEG variants at build time. The default image `layout` is `constrained` (set in `astro.config.mjs`).
 - **Plain CSS** with custom properties for design tokens. No Tailwind, no CSS-in-JS.
-- **Content collections** (`src/content.config.ts`, Zod 4 via `astro/zod`): `profile` (name, interests, stats, contact) and `compcard` (which photo goes where). Both are single YAML files.
+- **Content collections** (`src/content.config.ts`, Zod 4 via `astro/zod`): `profile` (name, bio, stats, contact) and `compcard` (which photo goes where). Both are single YAML files.
 - **Hosting:** Vercel, static output only (no adapter, no serverless functions). Pushing to `main` deploys production, and PRs get preview URLs.
 - **Node** ≥ 22.23.4 (from `package.json` `engines`).
 
@@ -22,10 +22,10 @@ A static portfolio site for model Pranay Macherla, laid out as a single-page **c
 
 ```
 src/
-  assets/photos/          # original photos (+ headshot-DSC01830.jpg, a crop of DSC01830)
-  components/             # Photo (framed <Picture>), StatsList (under the headshot), ContactLine
-  content/profile.yaml    # name, interests, stats, agency, contact
-  content/compcard.yaml   # headshot, feature photo, and rows of photos
+  assets/photos/          # digitals/ (headshot-shoot photos) and projects/ (modeling work), named by what is in them
+  components/             # CompCard (the whole sheet), Photo (framed <Picture>), StatsList (under the headshot), ContactLine
+  content/profile.yaml    # name, bio, stats, agency, contact
+  content/compcard.yaml   # headshot, feature photo, and titled sections of photo rows
   content.config.ts       # collection schemas
   layouts/BaseLayout.astro
   pages/                  # index (the comp card), 404
@@ -47,7 +47,7 @@ There's no deploy command. Vercel builds and deploys on push. Run `npm run check
 ## Content
 
 - Personal details (measurements, agency, location, contact) go in `src/content/profile.yaml`, never hardcoded in components. Don't make up or guess values. Leave a field out (it simply won't render) or leave a commented `TODO`.
-- Changing photos: edit `src/content/compcard.yaml`. Each entry in `rows` is one row, and its length sets the column count on desktop (3 and 4 now). Every photo needs `alt` text.
+- Changing photos: edit `src/content/compcard.yaml`. Photos below the top are grouped into titled `sections` (Digitals = headshot-shoot photos, Sample Projects = modeling work). Each entry in a section's `rows` is one row, and its length sets the column count on desktop (3 and 4 now). Every photo needs `alt` text.
 - Layout: on desktop the page is the comp-card grid. Below 40rem everything stacks into one column, so each photo is full width. Keep that behavior.
 - The site is in color. Don't add grayscale filters.
 
